@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Técnico o adaptativo?</title>
+<meta name="claude:search" content="Actividad interactiva de un curso asincrónico de liderazgo escolar: ocho tarjetas con pendientes de una escuela rural ficticia que el participante arrastra o toca para ubicarlas en dos columnas, técnico o adaptativo. No hay corrección inmediata; el resultado queda guardado y, después de ver un video, se puede comparar con una clasificación comentada. Parecido a un juego de clasificación con tarjetas o post-it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--gris:#a39ba8;--amar:#f3de8a;--azul:#4059ad;--cel:#8ae1fc;--tinta:#33312e;--bg:#f7f0d4;--papel:#fffdf6;--rojo:#c0392b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,textarea:focus-visible,input:focus-visible+span{outline:3px solid var(--azul);outline-offset:3px}
+.vista{display:none}.vista.on{display:block}
+.btn{background:var(--azul);color:#fff;border:0;border-radius:14px;padding:13px 24px;font-weight:700;min-height:48px}
+.btn:hover{background:#2f4589}.btn[disabled]{opacity:.45;cursor:default}
+.btn2{background:#fff;color:var(--tinta);border:2px solid var(--tinta)}.btn2:hover{background:var(--amar)}
+.aviso{font-size:13px;color:#5f5a63;text-align:center;padding:14px 16px 22px;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- PORTADA -->
+<style>
+#portada{min-height:100vh;flex-direction:column;background:var(--azul);color:#fff}
+#portada.on{display:flex}
+.pt{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:center;max-width:1120px;margin:auto;padding:36px 20px}
+.pt svg{width:100%;max-width:440px;justify-self:center;filter:drop-shadow(0 20px 26px rgba(0,0,0,.3))}
+.sello{display:inline-block;background:var(--amar);color:var(--tinta);font-weight:800;font-size:13px;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.pt h1{font-size:clamp(34px,5.4vw,52px);margin-bottom:18px}
+.pt p{max-width:46ch;margin:0 0 14px}
+.pt .btn{background:var(--amar);color:var(--tinta);margin-top:10px}
+.pt .btn:hover{background:#fff}
+#portada .aviso{color:#dfe6ff}
+@media(max-width:760px){.pt{grid-template-columns:1fr;text-align:center}.pt svg{max-width:290px}.pt p{margin-inline:auto}}
+</style>
+<section id="portada" class="vista on">
+  <div class="pt">
+    <svg viewBox="0 0 420 340" role="img" aria-label="Cuaderno espiral abierto con una lista de pendientes y dos post-it">
+      <rect x="40" y="20" width="300" height="300" rx="8" fill="#8ae1fc"/>
+      <rect x="52" y="30" width="280" height="280" rx="4" fill="#fffdf6"/>
+      <g fill="#33312e">
+        <circle cx="62" cy="58" r="6"/><circle cx="62" cy="100" r="6"/><circle cx="62" cy="142" r="6"/><circle cx="62" cy="184" r="6"/><circle cx="62" cy="226" r="6"/><circle cx="62" cy="268" r="6"/>
+      </g>
+      <g stroke="#cfe9f5" stroke-width="2">
+        <line x1="84" y1="96" x2="318" y2="96"/><line x1="84" y1="132" x2="318" y2="132"/><line x1="84" y1="168" x2="318" y2="168"/><line x1="84" y1="204" x2="318" y2="204"/><line x1="84" y1="240" x2="318" y2="240"/><line x1="84" y1="276" x2="318" y2="276"/>
+      </g>
+      <g font-family="Caveat,cursive" fill="#33312e">
+        <text x="88" y="74" font-size="28" font-weight="700">Pendientes · marzo</text>
+        <text x="88" y="124" font-size="22">☐ furgón: 6 llegan tarde</text>
+        <text x="88" y="160" font-size="22">☐ plan de mejora (plataforma)</text>
+        <text x="88" y="196" font-size="22">☐ microcentro: nadie comenta</text>
+        <text x="88" y="232" font-size="22">☐ tablets… ¡siguen en cajas!</text>
+        <text x="88" y="268" font-size="22">☐ asistencia de los lunes</text>
+      </g>
+      <g transform="rotate(8 345 95)"><rect x="290" y="45" width="112" height="100" fill="#f3de8a"/><text x="302" y="84" font-family="Caveat,cursive" font-size="25" fill="#33312e">¿se arregla</text><text x="302" y="112" font-family="Caveat,cursive" font-size="25" fill="#33312e">o hay que</text><text x="302" y="138" font-family="Caveat,cursive" font-size="25" fill="#33312e">cambiar?</text></g>
+      <g transform="rotate(-24 150 318)"><rect x="70" y="310" width="170" height="12" rx="3" fill="#f3de8a"/><polygon points="240,310 260,316 240,322" fill="#a39ba8"/></g>
+    </svg>
+    <div>
+      <span class="sello">Unidad 2 · Activación</span>
+      <h1>Ocho pendientes de marzo</h1>
+      <p>Empieza el año en El Arrayán. Marta tiene ocho pendientes anotados en su cuaderno y antes de actuar quiere ordenarlos.</p>
+      <p>Algunos se resuelven con una respuesta que alguien ya conoce. Otros obligan a alguien a aprender o a cambiar su forma de trabajar o de pensar. Ayúdala a separarlos. No hay respuestas correctas todavía: guarda tu clasificación, porque la vas a necesitar después del video.</p>
+      <button class="btn" id="bEmpezar">Abrir el cuaderno</button>
+    </div>
+  </div>
+  <p class="aviso">Caso ficticio construido a partir de experiencias de escuelas rurales de Chile y Latinoamérica.</p>
+</section>
+
+<!-- BARRA -->
+<style>
+.barra{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:12px 20px;background:var(--tinta);color:#fff;position:sticky;top:0;z-index:5}
+.barra b{font-weight:800}
+.prog{font-size:14px;color:#e4e0e6}
+</style>
+<header class="barra" id="barra" hidden>
+  <span><b>Cuaderno de Marta</b> · pendientes de marzo</span>
+  <span class="prog" id="prog">Ubicadas: 0 de 8</span>
+</header>
+
+<!-- TABLERO -->
+<style>
+.esc{max-width:1180px;margin:0 auto;padding:26px 16px 12px}
+.esc>h2{font-size:clamp(26px,4vw,38px);margin-bottom:6px}
+.esc>p{margin:0 0 18px;max-width:72ch}
+.bandeja{background:#e9dfb6;border-radius:16px;padding:16px;margin-bottom:18px;min-height:96px}
+.bandeja h3,.col h3{font-size:15px;margin-bottom:10px}
+.mazo{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vacio{font:22px/1.2 Caveat,cursive;color:#6b6570;margin:0}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.col{border-radius:16px;padding:16px;min-height:220px;border:3px dashed transparent;transition:border-color .15s,background .15s}
+.col.T{background:#d9f1fb}.col.A{background:#e6e3f3}
+.col .cab{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:12px}
+.col .cab h3{font-size:24px;margin:0}
+.col .cab p{margin:4px 0 0;font-size:14px;max-width:38ch}
+.col .mazo{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.col.blanco,.bandeja.blanco{border-color:var(--azul);background:#fff8dc}
+.mover{display:none;white-space:nowrap;background:var(--azul);color:#fff;border:0;border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;min-height:44px}
+.eligiendo .mover{display:inline-block}
+.tj{position:relative;background:var(--papel);border-radius:4px;box-shadow:0 6px 14px rgba(51,49,46,.16);padding:12px 12px 10px;display:grid;gap:8px;transition:transform .15s,box-shadow .15s}
+.tj:nth-child(3n+2){background:#fff6cf}
+.tj:nth-child(odd){transform:rotate(-.8deg)}.tj:nth-child(even){transform:rotate(.7deg)}
+.tj.sel{box-shadow:0 0 0 4px var(--azul),0 10px 20px rgba(51,49,46,.22);transform:rotate(0) translateY(-3px)}
+.tj.arr{opacity:.45}
+.tj .txt{all:unset;cursor:grab;display:block;font:23px/1.18 Caveat,cursive;color:var(--tinta);border-radius:4px}
+.tj .txt:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.tj .txt small{display:block;font:700 11px Montserrat,sans-serif;color:#6b6570;margin-bottom:4px}
+.tj .cita{display:block;color:var(--azul)}
+.duda{justify-self:start;background:transparent;border:2px solid #d8d3dc;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;min-height:36px}
+.duda[aria-pressed=true]{background:var(--amar);border-color:var(--tinta)}
+.terminar{display:none;margin:22px auto 0;max-width:680px;background:var(--amar);border-radius:18px;padding:20px 22px;text-align:center}
+.terminar.on{display:block}
+.terminar p{margin:0 0 12px;font-weight:700;font-size:18px}
+@media(max-width:720px){.cols{grid-template-columns:1fr}.col .cab{flex-direction:column}}
+</style>
+<section id="tablero" class="vista">
+  <div class="esc" id="esc">
+    <h2>¿Se arregla o hay que cambiar?</h2>
+    <p>Arrastra cada pendiente a una columna. En el celular, toca la tarjeta y después «Mover aquí». Si alguna te hace dudar, márcala con «Tengo dudas». Puedes moverlas cuantas veces quieras.</p>
+    <div class="bandeja" id="z0" data-c="">
+      <h3>Sin ordenar</h3>
+      <div class="mazo" id="m0"></div>
+    </div>
+    <div class="cols">
+      <div class="col T" id="zT" data-c="T">
+        <div class="cab"><div><h3>Técnico</h3><p>Se resuelve con una respuesta que alguien ya conoce: una persona con autoridad, un experto, un procedimiento.</p></div><button class="mover" data-c="T">Mover aquí</button></div>
+        <div class="mazo" id="mT"></div>
+      </div>
+      <div class="col A" id="zA" data-c="A">
+        <div class="cab"><div><h3>Adaptativo</h3><p>Obliga a las propias personas a aprender algo nuevo o a cambiar hábitos, creencias o formas de trabajar.</p></div><button class="mover" data-c="A">Mover aquí</button></div>
+        <div class="mazo" id="mA"></div>
+      </div>
+    </div>
+    <div class="terminar" id="terminar"><p>Ubicaste los ocho pendientes.</p><button class="btn" id="bTerminar">Listo, seguir</button></div>
+  </div>
+  <p class="aviso">Caso ficticio construido a partir de experiencias de escuelas rurales de Chile y Latinoamérica.</p>
+</section>
+
+<!-- DUDA -->
+<style>
+.pausa{max-width:820px;margin:0 auto;padding:34px 16px 20px}
+.pausa h2{font-size:clamp(26px,4vw,38px);margin-bottom:8px}
+.pausa>p{margin:0 0 18px;max-width:64ch}
+.ops{display:grid;gap:8px;margin-bottom:20px}
+.op{position:relative;display:block}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.op span{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:#fff;border:2px solid #d8d3dc;border-radius:12px;padding:8px 14px;min-height:48px;font:21px/1.15 Caveat,cursive}
+.op span em{font:700 12px Montserrat,sans-serif;font-style:normal;border-radius:999px;padding:3px 10px;background:#f2f0f3}
+.op span em.d{background:var(--amar)}
+.op input:checked+span{border-color:var(--azul);box-shadow:0 0 0 2px var(--azul)}
+.pausa label.l{display:block;font-weight:800;margin-bottom:8px}
+.pausa textarea{width:100%;min-height:96px;border:2px solid #d8d3dc;border-radius:12px;padding:12px 14px;font:16px/1.5 Montserrat,sans-serif;background:#fff;resize:vertical;color:var(--tinta)}
+.pausa .bts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+</style>
+<section id="dudaV" class="vista">
+  <div class="pausa">
+    <h2>Los problemas no vienen rotulados</h2>
+    <p>Elige el pendiente que más te costó ubicar y cuenta en una o dos líneas qué te hizo dudar. Arriba aparecen primero los que marcaste con dudas.</p>
+    <div class="ops" id="ops" role="radiogroup" aria-label="Pendiente que más te costó"></div>
+    <label class="l" for="porque">¿Qué te hizo dudar?</label>
+    <textarea id="porque" placeholder="Por ejemplo: parece que se arregla con un protocolo, pero..."></textarea>
+    <div class="bts"><button class="btn" id="bGuardarDuda" disabled>Guardar y ver mi clasificación</button><button class="btn btn2" id="bVolverT">Volver a las tarjetas</button></div>
+  </div>
+</section>
+
+<!-- RESUMEN -->
+<style>
+.res{max-width:1120px;margin:0 auto;padding:30px 16px 20px}
+.res>h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:10px;max-width:24ch}
+.res>p.lead{margin:0 0 22px;max-width:66ch;font-size:17px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.panel{border-radius:16px;padding:18px 20px}
+.panel.T{background:#d9f1fb}.panel.A{background:#e6e3f3}
+.panel h3{font-size:22px;margin-bottom:10px}
+.panel h3 span{font-size:15px;font-weight:700;color:#5f5a63}
+.panel ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.panel li{background:var(--papel);border-radius:4px;padding:6px 10px;font:21px/1.15 Caveat,cursive;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.panel li em{font:700 11px Montserrat,sans-serif;font-style:normal;background:var(--amar);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.nota{background:var(--amar);border-radius:6px;padding:16px 20px;box-shadow:0 8px 16px rgba(0,0,0,.12);transform:rotate(-.6deg);max-width:720px;margin:0 0 26px}
+.nota b{display:block;font-size:14px;margin-bottom:4px}
+.nota p{margin:0;font:22px/1.25 Caveat,cursive}
+.copiar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:30px}
+.copiar small{font-size:14px;color:#5f5a63}
+@media(max-width:720px){.duo{grid-template-columns:1fr}}
+</style>
+<section id="resV" class="vista">
+  <div class="res">
+    <h2>Así ordenaste el cuaderno de Marta</h2>
+    <p class="lead">Todavía no te vamos a decir cómo lo haría un experto. Guarda esta clasificación: en el video 2.1 vas a conocer la distinción entre desafíos técnicos y adaptativos de Heifetz y Linsky, y después podrás volver aquí a comparar.</p>
+    <div class="duo">
+      <div class="panel T"><h3>Técnico <span id="nT"></span></h3><ul id="lT"></ul></div>
+      <div class="panel A"><h3>Adaptativo <span id="nA"></span></h3><ul id="lA"></ul></div>
+    </div>
+    <div class="nota" id="notaDuda"></div>
+    <div class="copiar"><button class="btn btn2" id="bCopiar">Copiar mi clasificación</button><small id="copOk">Tu clasificación queda guardada en este navegador. Si cambias de equipo, cópiala y pégala en tus notas.</small></div>
+  </div>
+</section>
+
+<!-- DESPUÉS DEL VIDEO -->
+<style>
+.video{background:var(--azul);color:#fff}
+.video .in{max-width:1120px;margin:0 auto;padding:34px 16px 38px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.video h3{font-size:clamp(26px,3.6vw,36px);margin-bottom:10px}
+.video p{margin:0 0 12px;max-width:54ch}
+.video .btn{background:var(--amar);color:var(--tinta)}
+.video .btn:hover{background:#fff}
+.video .sec{background:transparent;color:#fff;border:2px solid #fff;margin-left:8px}
+.video .sec:hover{background:rgba(255,255,255,.15)}
+.play{justify-self:center;width:min(300px,100%);aspect-ratio:16/10;background:#2f4589;border-radius:14px;display:grid;place-items:center;box-shadow:0 14px 26px rgba(0,0,0,.25)}
+.play span{width:68px;height:68px;border-radius:50%;background:var(--amar);display:grid;place-items:center}
+.play span::after{content:"";border-left:22px solid var(--tinta);border-top:14px solid transparent;border-bottom:14px solid transparent;margin-left:6px}
+.play b{display:block;text-align:center;font-size:14px;margin-top:10px}
+@media(max-width:780px){.video .in{grid-template-columns:1fr}.video .sec{margin:10px 0 0}}
+</style>
+<section id="videoV" class="vista video">
+  <div class="in">
+    <div>
+      <h3>Ahora, mira el video 2.1</h3>
+      <p>«Dos tipos de problemas, dos tipos de respuesta» presenta la distinción de Heifetz y Linsky con ejemplos escolares y cierra revelando cómo clasificaría estas ocho tarjetas.</p>
+      <p>Cuando lo hayas visto, vuelve a esta actividad: tu clasificación va a seguir aquí y podrás darla vuelta, tarjeta por tarjeta.</p>
+      <button class="btn" id="bRevelar">Ya vi el video: comparar</button><button class="btn sec" id="bEditar">Volver a mover tarjetas</button>
+    </div>
+    <div class="play" aria-hidden="true"><div><span></span><b>Video 2.1 · 6 a 8 min</b></div></div>
+  </div>
+</section>
+
+<!-- REVELACIÓN -->
+<style>
+.rev{max-width:1120px;margin:0 auto;padding:30px 16px 20px}
+.rev>h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:10px;max-width:26ch}
+.rev>p.lead{margin:0 0 22px;max-width:68ch;font-size:17px}
+.marc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:26px;text-align:center}
+.marc div{border-radius:14px;padding:14px 8px;background:#fff}
+.marc strong{display:block;font-size:38px;line-height:1}
+.marc span{font-size:13px;font-weight:700}
+.cartas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;margin-bottom:32px}
+.carta{perspective:1200px;min-height:300px}
+.carta .gira{position:relative;width:100%;height:100%;min-height:300px;transition:transform .6s;transform-style:preserve-3d}
+.carta.vuelta .gira{transform:rotateY(180deg)}
+.cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:6px;padding:16px;display:grid;align-content:start;gap:10px;box-shadow:0 8px 18px rgba(51,49,46,.18);overflow:auto}
+.cara.fr{background:var(--papel)}
+.cara.at{transform:rotateY(180deg);background:#fff}
+.cara .n{font:700 12px Montserrat,sans-serif;color:#6b6570}
+.cara .t{font:23px/1.18 Caveat,cursive;margin:0}
+.cara .tu{font-size:13px}
+.cara .dar{justify-self:start;margin-top:auto}
+.et{display:inline-block;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:800}
+.et.T{background:var(--cel)}.et.A{background:var(--azul);color:#fff}
+.et.tr{background:var(--amar);margin-left:6px}
+.cara.at p{margin:0;font-size:14.5px;line-height:1.5}
+.ok{color:#2c7a4b;font-weight:800}.no{color:#b23a2b;font-weight:800}
+.cara .vol{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--azul);text-decoration:underline;justify-self:start}
+.cara .vol:focus-visible{outline:3px solid var(--azul);outline-offset:3px}
+.todas{margin:-8px 0 20px}
+@media (prefers-reduced-motion:reduce){.carta .cara.at{transform:none;display:none}.carta.vuelta .cara.at{display:grid}.carta.vuelta .cara.fr{display:none}.carta.vuelta .gira{transform:none}}
+</style>
+<section id="revV" class="vista">
+  <div class="rev">
+    <h2 id="rTit">Da vuelta cada tarjeta</h2>
+    <p class="lead">Más que acertar, importa notar qué te llevó a ver como técnico algo que exige que las personas cambien. Las dos tarjetas marcadas como «parecía técnico» son las que más confunden: tienen una parte que se arregla, pero el fondo es adaptativo.</p>
+    <div class="marc" id="marc"></div>
+    <button class="btn btn2 todas" id="bTodas">Dar vuelta todas</button>
+    <div class="cartas" id="cartas"></div>
+  </div>
+</section>
+
+<!-- CIERRE -->
+<style>
+.cierre{background:var(--tinta);color:#fff}
+.cierre .in{max-width:1120px;margin:0 auto;padding:34px 16px 30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.cierre .bl{background:rgba(255,255,255,.08);border-radius:16px;padding:20px}
+.cierre h3{font-size:22px;margin-bottom:8px}
+.cierre p{margin:0 0 12px}
+.cierre .btn{background:var(--amar);color:var(--tinta)}
+.cierre .aviso{color:#cfcad3;grid-column:1/-1}
+@media(max-width:820px){.cierre .in{grid-template-columns:1fr}}
+</style>
+<section id="cierreV" class="vista cierre">
+  <div class="in">
+    <div class="bl">
+      <h3>Lo que sigue: la asistencia de los lunes</h3>
+      <p>En el caso por rondas vas a acompañar a Marta mientras prueba tres soluciones técnicas para la asistencia. Fíjate en qué vuelve cada vez y en quién tendría que cambiar para que el problema se resuelva.</p>
+    </div>
+    <div class="bl">
+      <h3>Y en tu escuela</h3>
+      <p>Piensa ya en tres problemas de tu propio establecimiento. Uno, al menos, que hayas «resuelto» más de una vez. Los vas a clasificar en la plantilla «¿Quién debe cambiar?» y serán parte de tu Evidencia 1.</p>
+      <button class="btn" id="bReinicio">Volver al cuaderno de Marta</button>
+    </div>
+    <p class="aviso">Distinción entre desafíos técnicos y adaptativos basada en Heifetz y Linsky (2002), Liderazgo sin límites / Leadership on the Line. Caso ficticio construido a partir de experiencias de escuelas rurales de Chile y Latinoamérica.</p>
+  </div>
+</section>
+
+<script>
+{
+const TJ=[
+ {id:1,t:"El furgón cambió su recorrido y seis estudiantes llegan 20 minutos tarde.",ex:"T",
+  com:"El problema está claro y la solución también: acordar con el transportista otro recorrido o ajustar la hora de entrada de esos estudiantes. Lo resuelve quien tiene la autoridad, con una llamada y un acuerdo. Nadie tiene que cambiar lo que cree."},
+ {id:2,t:"Hay que subir el plan de mejora a la plataforma nueva antes del viernes y nadie sabe cómo funciona el formato.",ex:"T",
+  com:"Es nuevo para Marta, pero no es adaptativo: alguien ya sabe cómo se carga ese formato. Basta con encontrar a esa persona o el instructivo. Que algo sea difícil, lento o molesto no lo vuelve adaptativo."},
+ {id:3,t:"Los martes quedaron dos cursos con la sala de computación a la misma hora.",ex:"T",
+  com:"Un ajuste de horario lo resuelve. Una pista útil: si al cambiarlo nadie pierde algo que valora, casi siempre es técnico."},
+ {id:4,t:"En el microcentro cada uno presenta su planificación y nadie comenta la de otro.",cita:"«Siempre ha sido así».",ex:"A",
+  com:"No falta un formato de reunión: falta que comentar el trabajo del otro se sienta como ayuda y no como crítica. Eso exige cambiar una costumbre y una creencia, y solo pueden hacerlo los propios profesores. Marta puede crear las condiciones, pero no hacer el cambio por ellos."},
+ {id:5,t:"Algunos apoderados creen que la escuela rural «prepara menos» y están llevando a sus hijos al pueblo.",ex:"A",
+  com:"Ningún folleto convence a alguien de algo que cree. Las familias y la escuela tienen que aprender juntas qué significa aprender bien en una escuela rural, y la escuela también tiene que escuchar qué hay de cierto en esa preocupación."},
+ {id:6,t:"Una profesora con 25 años en la escuela dice que la evaluación formativa «es una moda».",ex:"A",
+  com:"Una capacitación más no basta. Para ella, cambiar cómo evalúa puede sentirse como perder lo que le ha funcionado por 25 años. El trabajo es hacer visible qué ganaría, qué teme perder y qué de su experiencia vale la pena conservar."},
+ {id:7,t:"La asistencia cae los lunes y después de cada feriado.",cita:"«Hay que hacer un protocolo de llamados».",ex:"A",tr:true,
+  com:"El protocolo de llamados ayuda, y esa es la parte técnica. Pero que la caída sea los lunes y después de los feriados apunta a algo más profundo: las rutinas de las familias, el trabajo de temporada, cuánto se valora ir a clases. Lo vas a ver ronda por ronda en el caso de la asistencia."},
+ {id:8,t:"Las tablets que llegaron el año pasado siguen en sus cajas.",ex:"A",tr:true,
+  com:"Comprar tablets era la solución técnica, y ya se hizo. Siguen en las cajas porque usarlas exige cambiar cómo se enseña, y nadie ha tenido tiempo ni apoyo para aprenderlo. El problema no son las tablets: son las prácticas."}
+];
+const NOM={T:"Técnico",A:"Adaptativo"};
+const $=id=>document.getElementById(id);
+const CLAVE="tec-adap-arrayan-v1";
+let S={pos:{},duda:{},elegida:null,porque:"",fin:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem(CLAVE)||"{}"))}catch(e){}
+const guardar=()=>{try{localStorage.setItem(CLAVE,JSON.stringify(S))}catch(e){}};
+let sel=null,arrastrada=null;
+
+function tarjeta(t){
+  return `<div class="tj${sel===t.id?' sel':''}" draggable="true" data-id="${t.id}">
+    <button class="txt" data-id="${t.id}" aria-pressed="${sel===t.id}" aria-label="Pendiente ${t.id}: ${t.t} ${t.cita||''}${S.pos[t.id]?' · en '+NOM[S.pos[t.id]]:''}"><small>Pendiente ${t.id}</small>${t.t}${t.cita?` <span class="cita">${t.cita}</span>`:''}</button>
+    <button class="duda" data-id="${t.id}" aria-pressed="${!!S.duda[t.id]}">${S.duda[t.id]?'Tengo dudas ✓':'Tengo dudas'}</button>
+  </div>`;
+}
+function pintar(){
+  ["","T","A"].forEach(c=>{
+    const l=TJ.filter(t=>(S.pos[t.id]||"")===c);
+    $('m'+(c||'0')).innerHTML=l.length?l.map(tarjeta).join(''):(c?'':'<p class="vacio">¡Cuaderno ordenado! Revisa si quieres mover algo.</p>');
+  });
+  const n=Object.keys(S.pos).length;
+  $('prog').textContent=`Ubicadas: ${n} de 8`;
+  $('terminar').classList.toggle('on',n===8);
+  $('esc').classList.toggle('eligiendo',sel!==null);
+}
+function mover(id,c){if(c)S.pos[id]=c;else delete S.pos[id];sel=null;guardar();pintar();
+  const b=document.querySelector(`.txt[data-id="${id}"]`);if(b)b.focus()}
+
+function mostrar(...ids){document.querySelectorAll('.vista').forEach(s=>s.classList.toggle('on',ids.includes(s.id)));$('barra').hidden=ids.includes('portada');window.scrollTo(0,0)}
+
+const zonas=['z0','zT','zA'].map($);
+$('esc').addEventListener('click',e=>{
+  const d=e.target.closest('.duda');
+  if(d){const id=+d.dataset.id;S.duda[id]=!S.duda[id];guardar();pintar();const b=document.querySelector(`.duda[data-id="${id}"]`);if(b)b.focus();return}
+  const m=e.target.closest('.mover');
+  if(m){if(sel!==null)mover(sel,m.dataset.c);return}
+  const t=e.target.closest('.txt');
+  if(t){const id=+t.dataset.id;sel=sel===id?null:id;pintar();const b=document.querySelector(`.txt[data-id="${id}"]`);if(b)b.focus();return}
+  const z=e.target.closest('.col,.bandeja');
+  if(z&&sel!==null&&!e.target.closest('.tj'))mover(sel,z.dataset.c);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sel!==null){sel=null;pintar()}});
+$('esc').addEventListener('dragstart',e=>{const t=e.target.closest('.tj');if(!t)return;arrastrada=+t.dataset.id;t.classList.add('arr');try{e.dataTransfer.setData('text/plain',String(arrastrada));e.dataTransfer.effectAllowed='move'}catch(x){}});
+$('esc').addEventListener('dragend',()=>{arrastrada=null;document.querySelectorAll('.arr').forEach(x=>x.classList.remove('arr'));zonas.forEach(z=>z.classList.remove('blanco'))});
+zonas.forEach(z=>{
+  z.addEventListener('dragover',e=>{if(arrastrada===null)return;e.preventDefault();z.classList.add('blanco')});
+  z.addEventListener('dragleave',e=>{if(!z.contains(e.relatedTarget))z.classList.remove('blanco')});
+  z.addEventListener('drop',e=>{e.preventDefault();z.classList.remove('blanco');if(arrastrada!==null)mover(arrastrada,z.dataset.c)});
+});
+
+function pintarDuda(){
+  const orden=[...TJ].sort((a,b)=>(S.duda[b.id]?1:0)-(S.duda[a.id]?1:0));
+  $('ops').innerHTML=orden.map(t=>`<label class="op"><input type="radio" name="eleg" value="${t.id}"${S.elegida===t.id?' checked':''}><span>${t.t}${S.duda[t.id]?'<em class="d">Marcaste dudas</em>':`<em>${NOM[S.pos[t.id]]}</em>`}</span></label>`).join('');
+  $('porque').value=S.porque||'';revisarDuda();
+}
+function revisarDuda(){$('bGuardarDuda').disabled=!(document.querySelector('input[name=eleg]:checked')&&$('porque').value.trim().length>3)}
+$('ops').addEventListener('change',revisarDuda);
+$('porque').addEventListener('input',()=>{S.porque=$('porque').value;guardar();revisarDuda()});
+
+function pintarRes(){
+  ["T","A"].forEach(c=>{const l=TJ.filter(t=>S.pos[t.id]===c);
+    $('n'+c).textContent=`· ${l.length} ${l.length===1?'pendiente':'pendientes'}`;
+    $('l'+c).innerHTML=l.map(t=>`<li>${t.t}${S.duda[t.id]?'<em>Con dudas</em>':''}</li>`).join('')||'<li>Ninguno</li>'});
+  const t=TJ.find(x=>x.id===S.elegida);
+  $('notaDuda').innerHTML=t?`<b>Lo que más te costó: pendiente ${t.id}</b><p></p>`:'';
+  if(t)$('notaDuda').querySelector('p').textContent=S.porque;
+}
+function texto(){
+  const l=c=>TJ.filter(t=>S.pos[t.id]===c).map(t=>`- ${t.t}${S.duda[t.id]?' (con dudas)':''}`).join('\n');
+  const t=TJ.find(x=>x.id===S.elegida);
+  return `Mi clasificación · Ocho pendientes de marzo (Unidad 2)\n\nTÉCNICO\n${l('T')}\n\nADAPTATIVO\n${l('A')}\n\nLo que más me costó: ${t?t.t:''}\nPor qué: ${S.porque||''}`;
+}
+$('bCopiar').addEventListener('click',()=>{
+  const ok=()=>{$('copOk').textContent='Copiada. Pégala en tus notas o en tu portafolio.'};
+  try{navigator.clipboard.writeText(texto()).then(ok,()=>{$('copOk').textContent='No se pudo copiar automáticamente. Selecciona el texto de tus columnas y cópialo a mano.'})}catch(e){$('copOk').textContent='No se pudo copiar automáticamente. Selecciona el texto de tus columnas y cópialo a mano.'}
+});
+
+function pintarRev(){
+  const coinc=TJ.filter(t=>S.pos[t.id]===t.ex).length;
+  const trOk=TJ.filter(t=>t.tr&&S.pos[t.id]==='A').length;
+  const dudas=Object.values(S.duda).filter(Boolean).length;
+  $('rTit').textContent=`Coincidiste en ${coinc} de 8 tarjetas`;
+  $('marc').innerHTML=`<div><strong>${coinc}</strong><span>de 8 coinciden</span></div><div style="background:var(--amar)"><strong>${trOk}</strong><span>de 2 tarjetas que parecían técnicas</span></div><div><strong>${dudas}</strong><span>marcadas con dudas</span></div>`;
+  $('cartas').innerHTML=TJ.map(t=>{const tu=S.pos[t.id],ok=tu===t.ex;
+    return `<div class="carta" id="c${t.id}"><div class="gira">
+      <div class="cara fr"><span class="n">Pendiente ${t.id}</span><p class="t">${t.t}${t.cita?` <span class="cita" style="color:var(--azul)">${t.cita}</span>`:''}</p>
+        <span class="tu">Tú: <b>${NOM[tu]||'—'}</b>${S.duda[t.id]?' · con dudas':''}</span>
+        <button class="btn dar" data-id="${t.id}">Dar vuelta</button></div>
+      <div class="cara at"><div><span class="et ${t.ex}">${NOM[t.ex]}</span>${t.tr?'<span class="et tr">Parecía técnico</span>':''}</div>
+        <span class="${ok?'ok':'no'}">${ok?'✓ Coincide con lo que pusiste':'✗ Tú lo pusiste en '+(NOM[tu]||'—')}</span>
+        <p>${t.com}</p><button class="vol" data-id="${t.id}">Ver la tarjeta otra vez</button></div>
+    </div></div>`}).join('');
+}
+$('cartas').addEventListener('click',e=>{
+  const b=e.target.closest('.dar,.vol');if(!b)return;
+  const c=$('c'+b.dataset.id);c.classList.toggle('vuelta');
+  const f=c.querySelector(c.classList.contains('vuelta')?'.vol':'.dar');setTimeout(()=>f.focus(),50);
+});
+$('bTodas').addEventListener('click',()=>{const todas=[...document.querySelectorAll('.carta')];const v=!todas.every(c=>c.classList.contains('vuelta'));todas.forEach(c=>c.classList.toggle('vuelta',v));$('bTodas').textContent=v?'Ver todas las tarjetas':'Dar vuelta todas'});
+
+$('bEmpezar').addEventListener('click',()=>{
+  if(S.fin){pintarRes();mostrar('resV','videoV')}else{pintar();mostrar('tablero')}
+});
+$('bTerminar').addEventListener('click',()=>{pintarDuda();mostrar('dudaV')});
+$('bVolverT').addEventListener('click',()=>{pintar();mostrar('tablero')});
+$('bGuardarDuda').addEventListener('click',()=>{S.elegida=+document.querySelector('input[name=eleg]:checked').value;S.porque=$('porque').value.trim();S.fin=true;guardar();pintarRes();mostrar('resV','videoV')});
+$('bEditar').addEventListener('click',()=>{pintar();mostrar('tablero')});
+$('bRevelar').addEventListener('click',()=>{pintarRev();mostrar('revV','cierreV')});
+$('bReinicio').addEventListener('click',()=>{pintarRes();mostrar('resV','videoV')});
+}
+</script>
+</body>
+</html>
